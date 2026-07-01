@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora — IT xizmatlar birjasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a12;
+    --frame:#0d0c18;
+    --card:#161526;
+    --card-2:#1d1c32;
+    --card-border:#2a2942;
+    --accent:#8b5cf6;
+    --accent-2:#a78bfa;
+    --accent-grad:linear-gradient(135deg,#9061f9 0%,#6d28d9 100%);
+    --text:#f4f3fa;
+    --text-dim:#9b98b5;
+    --text-dimmer:#6c6a86;
+    --success:#22c55e;
+    --danger:#ef4444;
+    --warning:#f5a524;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    background:radial-gradient(circle at 50% 0%,#161328 0%,#08070f 60%);
+    font-family:'Manrope',sans-serif;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:24px 12px;
+  }
+  .display-font{font-family:'Space Grotesk',sans-serif;}
+
+  .phone-shell{
+    width:390px;
+    max-width:100%;
+    height:844px;
+    max-height:92vh;
+    background:var(--frame);
+    border-radius:44px;
+    border:8px solid #050409;
+    box-shadow:0 30px 80px -20px rgba(90,50,220,0.35), 0 0 0 1px rgba(255,255,255,0.03) inset;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+  .status-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 26px 6px;
+    font-size:14px;
+    font-weight:700;
+    color:var(--text);
+    flex-shrink:0;
+    letter-spacing:0.2px;
+  }
+  .status-bar .icons{display:flex;gap:5px;align-items:center;opacity:0.9;}
+
+  .app-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:6px 18px 14px;
+    flex-shrink:0;
+    min-height:44px;
+  }
+  .app-header .side{width:34px;display:flex;align-items:center;}
+  .app-header .side.left{justify-content:flex-start;}
+  .app-header .side.right{justify-content:flex-end;}
+  .icon-btn{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--card-2);
+    border:1px solid var(--card-border);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:var(--text);
+    transition:background .15s ease, transform .1s ease;
+  }
+  .icon-btn:active{transform:scale(0.92);}
+  .icon-btn:hover{background:#26243f;}
+  .header-titles{flex:1;text-align:center;}
+  .header-titles .t1{font-size:15px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+  .header-titles .t2{font-size:11px;color:var(--text-dim);margin-top:1px;}
+
+  .screen{
+    flex:1;
+    overflow-y:auto;
+    padding:4px 20px 24px;
+    scrollbar-width:none;
+  }
+  .screen::-webkit-scrollbar{display:none;}
+
+  .bottom-nav{
+    display:flex;
+    border-top:1px solid var(--card-border);
+    background:rgba(13,12,24,0.95);
+    backdrop-filter:blur(10px);
+    padding:10px 8px calc(14px + env(safe-area-inset-bottom,0px));
+    flex-shrink:0;
+  }
+  .nav-item{
+    flex:1;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-size:10.5px;
+    color:var(--text-dimmer);
+    cursor:pointer;
+    font-weight:600;
+    padding:2px 0;
+  }
+  .nav-item svg{width:21px;height:21px;}
+  .nav-item.active{color:var(--accent-2);}
+  .nav-item.active svg{filter:drop-shadow(0 0 6px rgba(139,92,246,0.6));}
+
+  /* ---- generic components ---- */
+  h1.page-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;margin:10px 0 4px;}
+  p.page-sub{color:var(--text-dim);font-size:13.5px;margin:0 0 18px;line-height:1.5;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:12px;
+  }
+  .card:active{transform:scale(0.995);}
+
+  .btn{
+    width:100%;
+    padding:15px 18px;
+    border-radius:14px;
+    border:none;
+    font-family:'Manrope',sans-serif;
+    font-size:14.5px;
+    font-weight:700;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .1s ease, opacity .15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--accent-grad);color:#fff;box-shadow:0 8px 20px -6px rgba(139,92,246,0.55);}
+  .btn-secondary{background:var(--card-2);color:var(--text);border:1px solid var(--card-border);text-align:left;justify-content:space-between;}
+  .btn-outline{background:transparent;border:1.5px solid var(--accent);color:var(--accent-2);}
+  .btn-success{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;}
+  .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;}
+  .btn-ghost{background:transparent;color:var(--text-dim);font-weight:600;}
+  .btn-lg{padding:17px;font-size:15.5px;}
+  .btn-row{display:flex;gap:10px;}
+  .btn-row .btn{flex:1;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;color:var(--text-dim);margin-bottom:7px;font-weight:600;}
+  .field input, .field textarea{
+    width:100%;
+    background:var(--card);
+    border:1.5px solid var(--card-border);
+    border-radius:14px;
+    padding:14px 15px;
+    color:var(--text);
+    font-size:14.5px;
+    font-family:'Manrope',sans-serif;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--accent);}
+  .field textarea{resize:none;min-height:110px;line-height:1.5;}
+  .field .hint{font-size:11.5px;color:var(--text-dimmer);margin-top:6px;}
+  .error-text{color:var(--danger);font-size:12px;margin-top:6px;font-weight:600;}
+
+  .option-list .btn-secondary{margin-bottom:10px;}
+  .option-list .btn-secondary.selected{border-color:var(--accent);background:rgba(139,92,246,0.14);}
+
+  .badge{
+    display:inline-flex;align-items:center;
+    font-size:10.5px;font-weight:800;
+    padding:3px 9px;border-radius:20px;
+    letter-spacing:.2px;
+  }
+  .badge-new{background:rgba(139,92,246,0.18);color:var(--accent-2);}
+  .badge-progress{background:rgba(245,165,36,0.16);color:var(--warning);}
+  .badge-done{background:rgba(34,197,94,0.15);color:var(--success);}
+  .badge-rejected{background:rgba(239,68,68,0.15);color:var(--danger);}
+
+  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+  .type-card{
+    background:var(--card);border:1.5px solid var(--card-border);
+    border-radius:16px;padding:18px 14px;
+    display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+    cursor:pointer;
+  }
+  .type-card.selected{border-color:var(--accent);background:rgba(139,92,246,0.12);}
+  .type-card .emoji-badge{
+    width:40px;height:40px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px;
+  }
+  .type-card .label{font-size:13.5px;font-weight:700;}
+
+  .tab-row{display:flex;gap:8px;margin-bottom:16px;}
+  .tab-pill{
+    padding:8px 14px;border-radius:20px;font-size:12.5px;font-weight:700;
+    background:var(--card);border:1px solid var(--card-border);color:var(--text-dim);
+    cursor:pointer;display:flex;align-items:center;gap:6px;
+  }
+  .tab-pill.active{background:var(--accent-grad);color:#fff;border-color:transparent;}
+  .tab-pill .count{background:rgba(255,255,255,0.18);border-radius:10px;padding:1px 6px;font-size:10.5px;}
+  .tab-pill:not(.active) .count{background:var(--card-border);}
+
+  .order-card{cursor:pointer;}
+  .order-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+  .order-card .otype{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;}
+  .order-card .price{color:var(--accent-2);font-weight:800;font-size:14.5px;margin:6px 0 4px;}
+  .order-card .desc{color:var(--text-dim);font-size:12.5px;line-height:1.5;margin-top:4px;}
+  .order-card .meta{color:var(--text-dimmer);font-size:11px;margin-top:8px;}
+
+  .empty-state{text-align:center;padding:60px 20px;color:var(--text-dim);}
+  .empty-state .em{font-size:38px;margin-bottom:14px;}
+  .empty-state .t{font-weight:700;color:var(--text);margin-bottom:6px;font-size:15px;}
+  .empty-state .s{font-size:12.5px;line-height:1.5;}
+
+  .center-flow{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:40px;}
+  .success-circle{
+    width:96px;height:96px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #34d976, #16a34a);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:26px;
+    box-shadow:0 0 0 10px rgba(34,197,94,0.08);
+  }
+
+  .avatar-circle{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--accent-grad);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:19px;font-family:'Space Grotesk',sans-serif;
+    flex-shrink:0;
+  }
+  .stat-row{display:flex;gap:10px;}
+  .stat-row .card{flex:1;}
+  .stat-label{color:var(--text-dim);font-size:11.5px;margin-bottom:6px;font-weight:600;}
+  .stat-value{font-size:19px;font-weight:800;font-family:'Space Grotesk',sans-serif;}
+
+  .menu-list .card{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:15px 16px;cursor:pointer;
+  }
+  .menu-list .left{display:flex;align-items:center;gap:12px;}
+  .menu-list .ic{
+    width:36px;height:36px;border-radius:10px;
+    background:var(--card-2);display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .menu-list .lbl{font-size:14px;font-weight:600;}
+  .menu-list .chev{color:var(--text-dimmer);}
+
+  .brand-hero{text-align:center;margin-top:26px;margin-bottom:10px;}
+  .brand-hero .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;letter-spacing:-0.5px;
+    background:linear-gradient(135deg,#c4b5fd,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .brand-hero .tag{color:var(--text-dim);font-size:12.5px;margin-top:4px;letter-spacing:2px;text-transform:uppercase;}
+
+  .role-card{
+    background:var(--card);border:1.5px solid var(--card-border);border-radius:20px;
+    padding:22px;margin-bottom:14px;cursor:pointer;display:flex;gap:16px;align-items:center;
+  }
+  .role-card:active{transform:scale(0.98);}
+  .role-card .role-ic{
+    width:54px;height:54px;border-radius:16px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+    background:var(--accent-grad);
+  }
+  .role-card .role-title{font-weight:800;font-size:16px;font-family:'Space Grotesk',sans-serif;}
+  .role-card .role-sub{color:var(--text-dim);font-size:12px;margin-top:3px;}
+
+  .link-text{color:var(--accent-2);font-weight:700;cursor:pointer;}
+  .toast{
+    position:absolute;bottom:100px;left:20px;right:20px;
+    background:#20d178;color:#04160a;font-weight:700;font-size:13px;
+    padding:13px 16px;border-radius:14px;text-align:center;
+    box-shadow:0 10px 30px -8px rgba(34,197,94,0.6);
+    animation:toastIn .25s ease;
+    z-index:50;
+  }
+  @keyframes toastIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<div class="phone-shell" id="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="icons">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="6" width="3" height="5" rx="0.7" fill="currentColor"/><rect x="4.5" y="4" width="3" height="7" rx="0.7" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx="0.7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="0.7" fill="currentColor"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M8 2C11 2 13.5 3.3 15 5.2L14 6.3C12.6 4.7 10.5 3.6 8 3.6C5.5 3.6 3.4 4.7 2 6.3L1 5.2C2.5 3.3 5 2 8 2Z" fill="currentColor"/><path d="M8 6C9.3 6 10.4 6.6 11.1 7.5L10.1 8.6C9.6 8 8.8 7.6 8 7.6C7.2 7.6 6.4 8 5.9 8.6L4.9 7.5C5.6 6.6 6.7 6 8 6Z" fill="currentColor"/><circle cx="8" cy="9.7" r="1.2" fill="currentColor"/></svg>
+      <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="2.5" stroke="currentColor"/><rect x="2" y="2" width="16" height="7" rx="1.3" fill="currentColor"/><rect x="21.5" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>
+    </div>
+  </div>
+
+  <div class="app-header" id="header"></div>
+  <div class="screen" id="screen"></div>
+  <div class="bottom-nav" id="bottomnav"></div>
+</div>
+
+<script>
+/* ============ ICONS ============ */
+const ICN = {
+  back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
+  close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>`,
+  orders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
+  bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>`,
+  user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>`,
+  chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>`,
+  chev: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>`,
+};
+
+/* ============ APP STATE ============ */
+const APP = {
+  user: null,          // {phone, password, role}
+  navStack: [],
+  screen: 'welcome',
+  temp: {},             // scratch data for in-progress forms
+  orders: [],           // shared order list
+  orderSeq: 1256,
+};
+
+const SERVICE_TYPES = [
+  {id:'tg',   label:"Telegram Bot", emoji:"🤖", color:"#8b5cf6"},
+  {id:'web',  label:"Web Sayt",     emoji:"🖥️", color:"#6366f1"},
+  {id:'app',  label:"Mobil ilova",  emoji:"📱", color:"#ec4899"},
+  {id:'design',label:"Dizayn",      emoji:"🎨", color:"#f59e0b"},
+  {id:'smm',  label:"SMM",          emoji:"📣", color:"#22c55e"},
+  {id:'other',label:"Boshqa",       emoji:"💠", color:"#14b8a6"},
+];
+const BUDGETS = ["100 000 so'm gacha","300 000 so'm gacha","500 000 so'm gacha","1 000 000 so'm gacha","1 000 000+ so'm"];
+
+function typeInfo(id){ return SERVICE_TYPES.find(t=>t.id===id) || SERVICE_TYPES[5]; }
+
+/* ============ NAVIGATION ============ */
+function go(screen, opts={}){
+  if(!opts.replace) APP.navStack.push(APP.screen);
+  APP.screen = screen;
+  render();
+}
+function goBack(){
+  const prev = APP.navStack.pop();
+  APP.screen = prev || 'welcome';
+  render();
+}
+function resetTo(screen){
+  APP.navStack = [];
+  APP.screen = screen;
+  render();
+}
+
+/* ============ HELPERS ============ */
+function showToast(msg){
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.getElementById('phone').appendChild(el);
+  setTimeout(()=>el.remove(), 1800);
+}
+function fmtMoney(n){ return n.toLocaleString('ru-RU').replace(/,/g,' '); }
+function timeAgo(ts){
+  const diffMin = Math.max(1, Math.round((Date.now()-ts)/60000));
+  if(diffMin < 60) return diffMin + " daqiqa oldin";
+  const h = Math.round(diffMin/60);
+  if(h < 24) return h + " soat oldin";
+  return Math.round(h/24) + " kun oldin";
+}
+
+/* ============ HEADER CONFIG ============ */
+const HEADER_CONFIG = {
+  welcome:      {title:null},
+  register:     {title:"Ro'yxatdan o'tish", back:true},
+  login:        {title:"Kirish", back:true},
+  roleSelect:   {title:"Profil turi", close:'welcome'},
+
+  clientHome:   {title:null, brand:true},
+  clientNewType:{title:"Xizmat turini tanlang", back:true},
+  clientNewPhone:{title:"Telefon raqamingiz", back:true},
+  clientNewBudget:{title:"Budjetingiz", sub:"Budjetni tanlang", back:true},
+  clientNewDesc:{title:"Loyiha tavsifi", sub:"Loyihangiz haqida batafsil yozing", back:true},
+  clientSuccess:{title:null, close:'clientHome'},
+  clientOrders: {title:"Buyurtmalarim"},
+  clientOrderDetail:{title:"Buyurtma tafsiloti", back:true},
+  clientHelp:   {title:"Yordam"},
+  clientProfile:{title:"Profil"},
+
+  proHome:      {title:null, brand:true},
+  proNewOrders: {title:"Yangi buyurtmalar"},
+  proOrderDetail:{title:"Buyurtma tafsiloti", back:true},
+  proActive:    {title:"Faol buyurtmalar"},
+  proIncome:    {title:"Daromad"},
+  proRating:    {title:"Reytingim", back:true},
+  proProfile:   {title:"Profilim"},
+  proSettings:  {title:"Sozlamalar", back:true},
+};
+
+function renderHeader(){
+  const cfg = HEADER_CONFIG[APP.screen] || {};
+  const header = document.getElementById('header');
+  let left = `<div class="side left"></div>`;
+  let right = `<div class="side right"></div>`;
+  if(cfg.back){
+    left = `<div class="side left"><div class="icon-btn" data-action="back">${ICN.back}</div></div>`;
+  }
+  if(cfg.close){
+    right = `<div class="side right"><div class="icon-btn" data-action="closeto" data-target="${cfg.close}">${ICN.close}</div></div>`;
+  }
+  let mid = `<div class="header-titles"></div>`;
+  if(cfg.brand){
+    const roleLabel = APP.user && APP.user.role==='pro' ? 'Nexora <span style="color:var(--accent-2)">PRO</span>' : 'Nexora';
+    mid = `<div class="header-titles"><div class="t1 display-font">${roleLabel}</div><div class="t2">mini app</div></div>`;
+  } else if(cfg.title){
+    mid = `<div class="header-titles"><div class="t1 display-font">${cfg.title}</div>${cfg.sub?`<div class="t2">${cfg.sub}</div>`:''}</div>`;
+  }
+  header.innerHTML = left + mid + right;
+}
+
+/* ============ BOTTOM NAV ============ */
+const CLIENT_NAV = [
+  {id:'clientHome', label:'Asosiy', icon:ICN.home},
+  {id:'clientOrders', label:'Buyurtmalar', icon:ICN.orders},
+  {id:'clientHelp', label:'Xabarlar', icon:ICN.bell},
+  {id:'clientProfile', label:'Profil', icon:ICN.user},
+];
+const PRO_NAV = [
+  {id:'proHome', label:'Asosiy', icon:ICN.home},
+  {id:'proActive', label:'Buyurtmalar', icon:ICN.orders},
+  {id:'proIncome', label:'Daromad', icon:ICN.chart},
+  {id:'proProfile', label:'Profil', icon:ICN.user},
+];
+const NAV_SCREENS_CLIENT = ['clientHome','clientOrders','clientHelp','clientProfile'];
+const NAV_SCREENS_PRO = ['proHome','proActive','proIncome','proProfile'];
+
+function renderBottomNav(){
+  const el = document.getElementById('bottomnav');
+  let items = null;
+  if(NAV_SCREENS_CLIENT.includes(APP.screen)) items = CLIENT_NAV;
+  else if(NAV_SCREENS_PRO.includes(APP.screen)) items = PRO_NAV;
+
+  if(!items){ el.style.display='none'; el.innerHTML=''; return; }
+  el.style.display='flex';
+  el.innerHTML = items.map(it => `
+    <div class="nav-item ${APP.screen===it.id?'active':''}" data-action="resetto" data-target="${it.id}">
+      ${it.icon}
+      <span>${it.label}</span>
+    </div>
+  `).join('');
+}
+
+/* ============ SCREEN RENDERERS ============ */
+const SCREENS = {};
+
+SCREENS.welcome = () => `
+  <div class="brand-hero">
+    <div class="logo">NEXORA</div>
+    <div class="tag">IT xizmatlar birjasi</div>
+  </div>
+  <div style="text-align:center;margin:36px 0 30px;">
+    <div style="font-size:44px;margin-bottom:10px;">👋</div>
+    <div style="font-size:19px;font-weight:800;font-family:'Space Grotesk',sans-serif;">Xush kelibsiz!</div>
+    <div style="color:var(--text-dim);font-size:13.5px;margin-top:6px;">Loyihangiz uchun mutaxassis toping<br>yoki xizmat ko'rsatib daromad qiling</div>
+  </div>
+  <button class="btn btn-primary btn-lg" data-action="nav" data-target="register" style="margin-bottom:12px;">Ro'yxatdan o'tish</button>
+  <button class="btn btn-secondary" style="justify-content:center;" data-action="nav" data-target="login">Kirish</button>
+  <p style="text-align:center;color:var(--text-dimmer);font-size:11px;margin-top:26px;line-height:1.6;">
+    Davom etish orqali siz Nexora foydalanish shartlariga rozilik bildirasiz
+  </p>
+`;
+
+SCREENS.register = () => `
+  <p class="page-sub" style="margin-top:16px;">Telefon raqamingiz va parol orqali ro'yxatdan o'ting</p>
+  <div class="field">
+    <label>Telefon raqam</label>
+    <input type="tel" id="reg-phone" placeholder="+998 90 123 45 67" value="${APP.temp.phone||''}">
+  </div>
+  <div class="field">
+    <label>Parol</label>
+    <input type="password" id="reg-pass" placeholder="Kamida 6 ta belgi">
+  </div>
+  <div class="field">
+    <label>Parolni tasdiqlang</label>
+    <input type="password" id="reg-pass2" placeholder="Parolni qayta kiriting">
+  </div>
+  <div id="reg-error"></div>
+  <button class="btn btn-primary btn-lg" data-action="do-register" style="margin-top:6px;">Ro'yxatdan o'tish</button>
+  <p style="text-align:center;color:var(--text-dim);font-size:13px;margin-top:20px;">
+    Akkountingiz bormi? <span class="link-text" data-action="nav" data-target="login">Kirish</span>
+  </p>
+`;
+
+SCREENS.login = () => `
+  <p class="page-sub" style="margin-top:16px;">Telefon raqam va parolingizni kiriting</p>
+  <div class="field">
+    <label>Telefon raqam</label>
+    <input type="tel" id="login-phone" placeholder="+998 90 123 45 67" value="${APP.user?APP.user.phone:''}">
+  </div>
+  <div class="field">
+    <label>Parol</label>
+    <input type="password" id="login-pass" placeholder="Parolingiz">
+  </div>
+  <div id="login-error"></div>
+  <button class="btn btn-primary btn-lg" data-action="do-login" style="margin-top:6px;">Kirish</button>
+  <p style="text-align:center;color:var(--text-dim);font-size:13px;margin-top:20px;">
+    Akkountingiz yo'qmi? <span class="link-text" data-action="nav" data-target="register">Ro'yxatdan o'tish</span>
+  </p>
+`;
+
+SCREENS.roleSelect = () => `
+  <p class="page-sub" style="margin-top:14px;">Nexora'dan qanday foydalanmoqchisiz? Buni keyinchalik sozlamalardan o'zgartirishingiz mumkin.</p>
+  <div class="role-card" data-action="choose-role" data-target="client">
+    <div class="role-ic">🙋</div>
+    <div>
+      <div class="role-title">Client</div>
+      <div class="role-sub">Buyurtma beruvchi — xizmat kerak bo'lsa</div>
+    </div>
+    <div style="margin-left:auto;color:var(--text-dimmer);">${ICN.chev}</div>
+  </div>
+  <div class="role-card" data-action="choose-role" data-target="pro">
+    <div class="role-ic">🧑‍💻</div>
+    <div>
+      <div class="role-title">Pro</div>
+      <div class="role-sub">Mutaxassis — xizmat ko'rsatib pul topish</div>
+    </div>
+    <div style="margin-left:auto;color:var(--text-dimmer);">${ICN.chev}</div>
+  </div>
+`;
+
+/* ---------------- CLIENT ---------------- */
+SCREENS.clientHome = () => `
+  <div class="brand-hero" style="margin-top:14px;">
+    <div class="logo" style="font-size:28px;">NEXORA</div>
+    <div class="tag">IT xizmatlari birjasi</div>
+  </div>
+  <div style="text-align:center;margin:24px 0 26px;">
+    <div style="font-size:15px;font-weight:800;">👋 Assalomu alaykum!</div>
+    <div style="color:var(--text-dim);font-size:13px;margin-top:4px;">Nima xizmat kerak?</div>
+  </div>
+  <button class="btn btn-primary btn-lg" data-action="start-order" style="margin-bottom:10px;">✏️ Buyurtma berish</button>
+  <button class="btn btn-secondary" style="justify-content:center;margin-bottom:10px;" data-action="resetto" data-target="clientOrders">📋 Buyurtmalarim</button>
+  <button class="btn btn-secondary" style="justify-content:center;margin-bottom:10px;" data-action="resetto" data-target="clientHelp">💬 Yordam</button>
+  <button class="btn btn-secondary" style="justify-content:center;" data-action="resetto" data-target="clientProfile">👤 Profil</button>
+`;
+
+SCREENS.clientNewType = () => `
+  <div class="type-grid">
+    ${SERVICE_TYPES.map(t => `
+      <div class="type-card ${APP.temp.newOrder?.type===t.id?'selected':''}" data-action="pick-type" data-target="${t.id}">
+        <div class="emoji-badge" style="background:${t.color}22;">${t.emoji}</div>
+        <div class="label">${t.label}</div>
+      </div>
+    `).join('')}
+  </div>
+  <div class="card" style="margin-top:16px;background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.3);">
+    <div style="font-size:12.5px;color:var(--accent-2);line-height:1.5;">To'g'ri kategoriya tanlang, mutaxassislar sizga mos taklif yuborishadi.</div>
+  </div>
+`;
+
+SCREENS.clientNewPhone = () => `
+  <p class="page-sub">Telefon raqamingizni kiriting yoki kontaktni yuboring.</p>
+  <div class="field">
+    <input type="tel" id="order-phone" placeholder="+998 90 123 45 67" value="${APP.temp.newOrder?.phone || (APP.user?APP.user.phone:'')}">
+  </div>
+  <button class="btn btn-primary btn-lg" data-action="set-order-phone">📞 Kontaktni yuborish</button>
+  <p style="text-align:center;color:var(--text-dimmer);font-size:11.5px;margin-top:18px;">Sizning raqamingiz faqat mutaxassisga ko'rinadi</p>
+`;
+
+SCREENS.clientNewBudget = () => `
+  <div class="option-list">
+    ${BUDGETS.map(b => `
+      <div class="btn btn-secondary ${APP.temp.newOrder?.budget===b?'selected':''}" data-action="pick-budget" data-target="${b}">${b}</div>
+    `).join('')}
+    <div class="btn btn-secondary ${APP.temp.newOrder?.budget==='__custom'?'selected':''}" data-action="pick-budget" data-target="__custom">Boshqa summa</div>
+  </div>
+  ${APP.temp.newOrder?.budget==='__custom' ? `
+    <div class="field" style="margin-top:6px;">
+      <input type="text" id="custom-budget" placeholder="Summani kiriting" value="${APP.temp.customBudget||''}">
+    </div>
+  ` : ''}
+  <button class="btn btn-primary btn-lg" data-action="confirm-budget" style="margin-top:8px;">Keyingi</button>
+`;
+
+SCREENS.clientNewDesc = () => `
+  <div class="field">
+    <textarea id="order-desc" placeholder="Masalan: Telegram do'kon bot kerak. To'lov tizimi bo'lsin. Admin panel bo'lsin. Oddiy va chiroyli dizayn.">${APP.temp.newOrder?.description||''}</textarea>
+    <div class="hint">Maslahat: Qancha aniq yozsangiz, shuncha yaxshi mutaxassis topasiz.</div>
+  </div>
+  <button class="btn btn-primary btn-lg" data-action="submit-order">Keyingi</button>
+`;
+
+SCREENS.clientSuccess = () => `
+  <div class="center-flow">
+    <div class="success-circle">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <div style="font-size:20px;font-weight:800;font-family:'Space Grotesk',sans-serif;">Buyurtmangiz<br>yuborildi!</div>
+    <div style="color:var(--text-dim);font-size:13px;margin-top:12px;line-height:1.6;">Mutaxassislar tez orada<br>siz bilan bog'lanishadi.</div>
+  </div>
+  <button class="btn btn-primary btn-lg" style="margin-top:44px;" data-action="resetto" data-target="clientHome">Bosh sahifaga qaytish</button>
+`;
+
+SCREENS.clientOrders = () => {
+  const mine = APP.orders.filter(o=>o.clientId==='me');
+  if(mine.length===0){
+    return `<div class="empty-state"><div class="em">📭</div><div class="t">Hali buyurtma yo'q</div><div class="s">Birinchi buyurtmangizni bering va mutaxassislar<br>siz bilan bog'lanishini kuting.</div>
+      <button class="btn btn-primary" style="margin-top:22px;" data-action="start-order">Buyurtma berish</button>
+    </div>`;
+  }
+  return mine.slice().reverse().map(o => renderOrderCard(o, 'client-detail')).join('');
+};
+
+SCREENS.clientOrderDetail = () => {
+  const o = APP.orders.find(x=>x.id===APP.temp.viewOrderId);
+  if(!o) return `<div class="empty-state"><div class="em">🔍</div><div class="t">Buyurtma topilmadi</div></div>`;
+  const ti = typeInfo(o.type);
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="color:var(--text-dim);font-size:12.5px;font-weight:700;">#${o.id}</span>
+        ${statusBadge(o.status)}
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div class="emoji-badge" style="background:${ti.color}22;width:38px;height:38px;">${ti.emoji}</div>
+        <div style="font-weight:700;font-size:15px;">${ti.label}</div>
+      </div>
+      <div class="stat-label">Budjet</div>
+      <div style="font-weight:800;color:var(--accent-2);margin-bottom:14px;">${o.budget}</div>
+      <div class="stat-label">Tavsif</div>
+      <div style="color:var(--text-dim);font-size:13px;line-height:1.6;">${o.description || '—'}</div>
+    </div>
+    <div class="card" style="color:var(--text-dimmer);font-size:11.5px;">Yuborilgan: ${timeAgo(o.createdAt)}</div>
+  `;
+};
+
+SCREENS.clientHelp = () => `
+  <div class="empty-state">
+    <div class="em">💬</div>
+    <div class="t">Yordam markazi</div>
+    <div class="s">Savollaringiz bo'lsa, biz bilan bog'laning.<br>Odatda 10 daqiqa ichida javob beramiz.</div>
+    <button class="btn btn-outline" style="margin-top:22px;">Operator bilan bog'lanish</button>
+  </div>
+`;
+
+SCREENS.clientProfile = () => `
+  <div class="card" style="display:flex;align-items:center;gap:14px;margin-top:8px;">
+    <div class="avatar-circle">${(APP.user?.phone||'?').slice(-2)}</div>
+    <div>
+      <div style="font-weight:800;font-size:15.5px;">Mijoz</div>
+      <div style="color:var(--text-dim);font-size:12.5px;margin-top:2px;">${APP.user?.phone||''}</div>
+    </div>
+  </div>
+  <div class="menu-list" style="margin-top:16px;">
+    <div class="card" data-action="none"><div class="left"><div class="ic">📋</div><div class="lbl">Buyurtmalarim tarixi</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="none"><div class="left"><div class="ic">⚙️</div><div class="lbl">Sozlamalar</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="nav" data-target="roleSelect"><div class="left"><div class="ic">🔄</div><div class="lbl">Profil turini almashtirish</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="logout"><div class="left"><div class="ic">🚪</div><div class="lbl" style="color:var(--danger);">Chiqish</div></div></div>
+  </div>
+`;
+
+/* ---------------- PRO ---------------- */
+SCREENS.proHome = () => {
+  const newCount = APP.orders.filter(o=>o.status==='yangi').length;
+  const activeCount = APP.orders.filter(o=>o.status==='jarayonda').length;
+  return `
+  <div class="card" style="display:flex;align-items:center;gap:14px;margin-top:12px;">
+    <div class="avatar-circle">E</div>
+    <div>
+      <div style="font-weight:800;font-size:14.5px;">👋 Assalomu alaykum, Elmurod!</div>
+      <div style="color:var(--warning);font-size:12px;margin-top:4px;font-weight:700;">⭐ 4.9 Reyting</div>
+    </div>
+  </div>
+  <div class="menu-list" style="margin-top:14px;">
+    <div class="card" data-action="resetto" data-target="proNewOrders">
+      <div class="left"><div class="ic">🆕</div><div class="lbl">Yangi buyurtmalar</div></div>
+      <div style="display:flex;align-items:center;gap:8px;"><span class="badge badge-new">${newCount}</span><span class="chev">${ICN.chev}</span></div>
+    </div>
+    <div class="card" data-action="resetto" data-target="proActive">
+      <div class="left"><div class="ic">📌</div><div class="lbl">Faol buyurtmalar</div></div>
+      <div style="display:flex;align-items:center;gap:8px;"><span class="badge badge-progress">${activeCount}</span><span class="chev">${ICN.chev}</span></div>
+    </div>
+    <div class="card" data-action="resetto" data-target="proIncome"><div class="left"><div class="ic">💰</div><div class="lbl">Daromad</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="nav" data-target="proRating"><div class="left"><div class="ic">⭐</div><div class="lbl">Reytingim</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="resetto" data-target="proProfile"><div class="left"><div class="ic">👤</div><div class="lbl">Profilim</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="nav" data-target="proSettings"><div class="left"><div class="ic">⚙️</div><div class="lbl">Sozlamalar</div></div><div class="chev">${ICN.chev}</div></div>
+  </div>
+  `;
+};
+
+function statusBadge(status){
+  if(status==='yangi') return `<span class="badge badge-new">Yangi</span>`;
+  if(status==='jarayonda') return `<span class="badge badge-progress">Jarayonda</span>`;
+  if(status==='tugallangan') return `<span class="badge badge-done">Tugallangan</span>`;
+  if(status==='rad etilgan') return `<span class="badge badge-rejected">Rad etilgan</span>`;
+  return '';
+}
+
+function renderOrderCard(o, targetScreen){
+  const ti = typeInfo(o.type);
+  return `
+    <div class="card order-card" data-action="view-order" data-target="${o.id}" data-screen="${targetScreen}">
+      <div class="top-row">
+        <div class="otype"><span>${ti.emoji}</span><span>${ti.label}</span></div>
+        ${statusBadge(o.status)}
+      </div>
+      <div class="price">${o.budget}</div>
+      <div class="desc">${(o.description||'').slice(0,70)}${(o.description||'').length>70?'…':''}</div>
+      <div class="meta">${timeAgo(o.createdAt)}</div>
+    </div>
+  `;
+}
+
+SCREENS.proNewOrders = () => {
+  const list = APP.orders.filter(o=>o.status==='yangi');
+  const filter = APP.temp.proFilter || 'all';
+  const filtered = filter==='all' ? list : list;
+  return `
+    <div class="tab-row">
+      <div class="tab-pill active">Barchasi <span class="count">${list.length}</span></div>
+    </div>
+    ${list.length===0 ? `<div class="empty-state"><div class="em">📥</div><div class="t">Yangi buyurtma yo'q</div><div class="s">Mijozlar buyurtma bersa, shu yerda ko'rinadi.</div></div>`
+      : list.slice().reverse().map(o => renderOrderCard(o,'pro-detail')).join('')}
+  `;
+};
+
+SCREENS.proOrderDetail = () => {
+  const o = APP.orders.find(x=>x.id===APP.temp.viewOrderId);
+  if(!o) return `<div class="empty-state"><div class="em">🔍</div><div class="t">Buyurtma topilmadi</div></div>`;
+  const ti = typeInfo(o.type);
+  const actionButtons = o.status==='yangi' ? `
+    <div class="btn-row" style="margin-top:18px;">
+      <button class="btn btn-success" data-action="accept-order" data-target="${o.id}">✓ Qabul qilish</button>
+      <button class="btn btn-danger" data-action="reject-order" data-target="${o.id}">✕ O'tkazib yuborish</button>
+    </div>
+  ` : '';
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="color:var(--text-dim);font-size:12.5px;font-weight:700;">#${o.id}</span>
+        ${statusBadge(o.status)}
+      </div>
+      <div class="stat-label">Xizmat turi</div>
+      <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;margin-bottom:14px;">${ti.emoji} ${ti.label}</div>
+      <div class="stat-label">Telefon raqam</div>
+      <div style="font-weight:700;margin-bottom:14px;">📞 ${o.phone}</div>
+      <div class="stat-label">Budjet</div>
+      <div style="font-weight:800;color:var(--accent-2);margin-bottom:14px;">💰 ${o.budget}</div>
+      <div class="stat-label">Tavsif</div>
+      <div style="color:var(--text-dim);font-size:13px;line-height:1.6;">${o.description || '—'}</div>
+    </div>
+    ${actionButtons}
+  `;
+};
+
+SCREENS.proActive = () => {
+  const active = APP.orders.filter(o=>o.status!=='yangi');
+  const all = APP.orders;
+  const inProg = APP.orders.filter(o=>o.status==='jarayonda').length;
+  const done = APP.orders.filter(o=>o.status==='tugallangan').length;
+  return `
+    <div class="tab-row">
+      <div class="tab-pill active">Barchasi <span class="count">${all.length}</span></div>
+      <div class="tab-pill">Jarayonda <span class="count">${inProg}</span></div>
+      <div class="tab-pill">Tugallangan <span class="count">${done}</span></div>
+    </div>
+    ${active.length===0 ? `<div class="empty-state"><div class="em">📌</div><div class="t">Faol buyurtma yo'q</div><div class="s">Yangi buyurtmalarni qabul qiling, ular shu yerda paydo bo'ladi.</div></div>`
+      : active.slice().reverse().map(o => renderOrderCard(o,'pro-detail')).join('')}
+  `;
+};
+
+SCREENS.proIncome = () => {
+  const doneOrders = APP.orders.filter(o=>o.status==='tugallangan');
+  const total = 18500000 + doneOrders.reduce((s,o)=>s+0,0);
+  const completedCount = 142 + doneOrders.length;
+  return `
+    <div class="card" style="text-align:center;padding:22px;margin-top:10px;">
+      <div class="stat-label">Umumiy daromad</div>
+      <div style="font-size:26px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:var(--accent-2);margin-top:4px;">${fmtMoney(total)} so'm</div>
+    </div>
+    <div class="card"><div class="stat-label">Bajarilgan buyurtmalar</div><div class="stat-value">${completedCount} ta</div></div>
+    <div class="card"><div class="stat-label">O'rtacha buyurtma</div><div class="stat-value">554 000 so'm</div></div>
+    <div class="card"><div class="stat-label">Reyting</div><div class="stat-value">⭐ 4.9 / 5</div></div>
+    <button class="btn btn-outline" style="margin-top:6px;">Batafsil statistika</button>
+  `;
+};
+
+SCREENS.proRating = () => `
+  <div class="center-flow" style="padding-top:20px;">
+    <div style="font-size:52px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:var(--warning);">4.9</div>
+    <div style="color:var(--text-dim);font-size:13px;margin-top:4px;">142 ta baho asosida</div>
+  </div>
+  <div class="card" style="margin-top:26px;color:var(--text-dim);font-size:13px;line-height:1.6;">
+    Mijozlar sizning ishingizni asosan tezkorlik va sifat bo'yicha yuqori baholashgan.
+  </div>
+`;
+
+SCREENS.proProfile = () => `
+  <div class="card" style="display:flex;align-items:center;gap:14px;margin-top:8px;">
+    <div class="avatar-circle">E</div>
+    <div>
+      <div style="font-weight:800;font-size:15.5px;">Elmurod Developer</div>
+      <div style="color:var(--success);font-size:12px;margin-top:2px;">● Onlayn</div>
+    </div>
+  </div>
+  <div class="stat-row" style="margin-top:14px;">
+    <div class="card"><div class="stat-label">Reyting</div><div class="stat-value">⭐ 4.9</div></div>
+    <div class="card"><div class="stat-label">Loyihalar</div><div class="stat-value">142 ta</div></div>
+  </div>
+  <div class="card"><div class="stat-label">Umumiy daromad</div><div class="stat-value">18 500 000 so'm</div></div>
+  <div class="menu-list" style="margin-top:6px;">
+    <div class="card" data-action="none"><div class="left"><div class="ic">✏️</div><div class="lbl">Profilni tahrirlash</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="resetto" data-target="proIncome"><div class="left"><div class="ic">📊</div><div class="lbl">Statistika</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="nav" data-target="roleSelect"><div class="left"><div class="ic">🔄</div><div class="lbl">Profil turini almashtirish</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="logout"><div class="left"><div class="ic">🚪</div><div class="lbl" style="color:var(--danger);">Chiqish</div></div></div>
+  </div>
+`;
+
+SCREENS.proSettings = () => `
+  <div class="menu-list" style="margin-top:12px;">
+    <div class="card" data-action="none"><div class="left"><div class="ic">🔔</div><div class="lbl">Bildirishnomalar</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="none"><div class="left"><div class="ic">🌐</div><div class="lbl">Til</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="nav" data-target="roleSelect"><div class="left"><div class="ic">🔄</div><div class="lbl">Profil turini almashtirish</div></div><div class="chev">${ICN.chev}</div></div>
+    <div class="card" data-action="logout"><div class="left"><div class="ic">🚪</div><div class="lbl" style="color:var(--danger);">Chiqish</div></div></div>
+  </div>
+`;
+
+/* ============ ACTIONS ============ */
+function handleAction(action, target, el){
+  switch(action){
+    case 'nav': go(target); break;
+    case 'resetto': resetTo(target); break;
+    case 'closeto': resetTo(target); break;
+    case 'back': goBack(); break;
+    case 'none': break;
+
+    case 'do-register': {
+      const phone = document.getElementById('reg-phone').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+      const pass2 = document.getElementById('reg-pass2').value;
+      const errEl = document.getElementById('reg-error');
+      errEl.innerHTML = '';
+      if(phone.length < 7){ errEl.innerHTML = `<div class="error-text">Telefon raqamni to'liq kiriting</div>`; return; }
+      if(pass.length < 6){ errEl.innerHTML = `<div class="error-text">Parol kamida 6 belgidan iborat bo'lsin</div>`; return; }
+      if(pass !== pass2){ errEl.innerHTML = `<div class="error-text">Parollar mos kelmadi</div>`; return; }
+      APP.user = {phone, password: pass, role:null};
+      resetTo('roleSelect');
+      break;
+    }
+    case 'do-login': {
+      const phone = document.getElementById('login-phone').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      const errEl = document.getElementById('login-error');
+      errEl.innerHTML = '';
+      if(!phone || !pass){ errEl.innerHTML = `<div class="error-text">Telefon raqam va parolni kiriting</div>`; return; }
+      APP.user = APP.user && APP.user.phone===phone ? APP.user : {phone, password: pass, role:null};
+      APP.user.password = pass;
+      if(APP.user.role) resetTo(APP.user.role==='pro' ? 'proHome' : 'clientHome');
+      else resetTo('roleSelect');
+      break;
+    }
+    case 'choose-role': {
+      APP.user = APP.user || {phone:'+998 90 000 00 00'};
+      APP.user.role = target;
+      resetTo(target==='pro' ? 'proHome' : 'clientHome');
+      break;
+    }
+    case 'logout': {
+      APP.user = null;
+      APP.temp = {};
+      resetTo('welcome');
+      break;
+    }
+
+    /* client order flow */
+    case 'start-order': {
+      APP.temp.newOrder = {type:null, phone:'', budget:null, description:''};
+      go('clientNewType');
+      break;
+    }
+    case 'pick-type': {
+      APP.temp.newOrder.type = target;
+      setTimeout(()=>go('clientNewPhone'), 120);
+      render();
+      break;
+    }
+    case 'set-order-phone': {
+      const val = document.getElementById('order-phone').value.trim();
+      if(!val){ showToast("Telefon raqamni kiriting"); return; }
+      APP.temp.newOrder.phone = val;
+      go('clientNewBudget');
+      break;
+    }
+    case 'pick-budget': {
+      APP.temp.newOrder.budget = target;
+      render();
+      break;
+    }
+    case 'confirm-budget': {
+      const b = APP.temp.newOrder.budget;
+      if(!b){ showToast("Budjetni tanlang"); return; }
+      if(b === '__custom'){
+        const custom = document.getElementById('custom-budget')?.value.trim();
+        if(!custom){ showToast("Summani kiriting"); return; }
+        APP.temp.newOrder.budget = custom + " so'm";
+      }
+      go('clientNewDesc');
+      break;
+    }
+    case 'submit-order': {
+      const desc = document.getElementById('order-desc').value.trim();
+      APP.temp.newOrder.description = desc;
+      const order = {
+        id: APP.orderSeq++,
+        type: APP.temp.newOrder.type,
+        phone: APP.temp.newOrder.phone,
+        budget: APP.temp.newOrder.budget,
+        description: desc,
+        status: 'yangi',
+        createdAt: Date.now(),
+        clientId: 'me',
+      };
+      APP.orders.push(order);
+      APP.temp.newOrder = null;
+      go('clientSuccess');
+      break;
+    }
+    case 'view-order': {
+      APP.temp.viewOrderId = Number(target);
+      const screenName = el.getAttribute('data-screen');
+      go(screenName==='client-detail' ? 'clientOrderDetail' : 'proOrderDetail');
+      break;
+    }
+    case 'accept-order': {
+      const o = APP.orders.find(x=>x.id===Number(target));
+      if(o){ o.status = 'jarayonda'; }
+      showToast("Buyurtma qabul qilindi ✓");
+      resetTo('proActive');
+      break;
+    }
+    case 'reject-order': {
+      const o = APP.orders.find(x=>x.id===Number(target));
+      if(o){ o.status = 'rad etilgan'; }
+      showToast("Buyurtma o'tkazib yuborildi");
+      resetTo('proNewOrders');
+      break;
+    }
+  }
+}
+
+/* ============ RENDER LOOP ============ */
+function render(){
+  renderHeader();
+  const screenFn = SCREENS[APP.screen];
+  document.getElementById('screen').innerHTML = screenFn ? screenFn() : `<div class="empty-state">Sahifa topilmadi</div>`;
+  renderBottomNav();
+}
+
+document.getElementById('phone').addEventListener('click', (e) => {
+  const actionEl = e.target.closest('[data-action]');
+  if(!actionEl) return;
+  const action = actionEl.getAttribute('data-action');
+  const target = actionEl.getAttribute('data-target');
+  handleAction(action, target, actionEl);
+});
+
+render();
+</script>
+</body>
+</html>
